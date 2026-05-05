@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coca-Cola Banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .banner {
+    width: 900px;
+    height: 400px;
+    background: linear-gradient(135deg, #C8102E 0%, #E8001E 40%, #A00010 100%);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 30px 80px rgba(200,16,46,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+
+  /* Animated light sweep */
+  .banner::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -60%;
+    width: 50%;
+    height: 300%;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+    animation: sweep 3.5s ease-in-out infinite;
+    z-index: 5;
+  }
+
+  @keyframes sweep {
+    0% { left: -60%; }
+    100% { left: 130%; }
+  }
+
+  /* Bubble texture background */
+  .bubbles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(120%) scale(0.8); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-20%) scale(1.1); opacity: 0; }
+  }
+
+  /* Decorative circle */
+  .deco-circle {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.1);
+    z-index: 2;
+  }
+  .deco-circle-2 {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    z-index: 2;
+  }
+
+  /* Can container */
+  .can-wrap {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(calc(-50% - 12px)) translateX(0); }
+  }
+
+  .can-img {
+    height: 310px;
+    width: auto;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 20px rgba(255,100,100,0.3));
+  }
+
+  /* Left text content */
+  .content {
+    position: relative;
+    z-index: 10;
+    padding: 0 60px;
+    max-width: 520px;
+  }
+
+  .tagline-top {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 14px;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 58px;
+    color: #ffffff;
+    line-height: 1.05;
+    margin-bottom: 8px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+
+  .main-title span {
+    color: rgba(255,255,255,0.75);
+    font-style: italic;
+    font-size: 42px;
+  }
+
+  .divider {
+    width: 50px;
+    height: 2px;
+    background: rgba(255,255,255,0.5);
+    margin: 18px 0;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s ease 0.45s both;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: #ffffff;
+    color: #C8102E;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.8s ease 0.6s both;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.4);
+  }
+
+  .logo-small {
+    position: absolute;
+    bottom: 22px;
+    left: 60px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    z-index: 10;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <!-- Bubbles -->
+  <div class="bubbles" id="bubbles"></div>
+
+  <!-- Decorative circles -->
+  <div class="deco-circle"></div>
+  <div class="deco-circle-2"></div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="tagline-top">Since 1886 · Original Taste</div>
+    <div class="main-title">Taste the<br><span>Feeling.</span></div>
+    <div class="divider"></div>
+    <div class="desc">Delicious &amp; Refreshing · Always Ice Cold</div>
+    <div class="cta-btn">Abhi Piyo</div>
+  </div>
+
+  <!-- Can image -->
+  <div class="can-wrap">
+    <img class="can-img" src="/mnt/user-data/uploads/1000078260.jpg" alt="Coca-Cola Can">
+  </div>
+
+  <div class="logo-small">Coca‑Cola · Original Taste</div>
+</div>
+
+<script>
+  // Generate bubbles
+  const container = document.getElementById('bubbles');
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = Math.random() * 30 + 8;
+    b.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      bottom: -50px;
+      animation-duration: ${Math.random() * 5 + 4}s;
+      animation-delay: ${Math.random() * 4}s;
+    `;
+    container.appendChild(b);
+  }
+</script>
+
+</body>
+</html>
